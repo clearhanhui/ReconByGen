@@ -37,9 +37,9 @@ Texture metrics (PSNR, SSIM, LPIPS, CLIP) and shape metrics (MD, CD). Arrows ind
 
 | Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | CLIP ↑ | MD ↓ | CD ↓ |
 |---|---|---|---|---|---|---|
-| TRELLIS.2 (original, 1 image) | 16.0143 | 0.1452 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 |
-| TRELLIS.2 fine-tuned on 8 images (w/o consistency constraint) | 23.1931 | 0.1051 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 |
-| **ReconByGen (Ours)** — point-cloud-guided consistency constraint (8-image fine-tuning) | 24.3072 | 0.0988 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
+| TRELLIS.2 (original, 1 image) | 16.0143 | 0.8548 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 |
+| TRELLIS.2 fine-tuned on 8 images (w/o consistency constraint) | 23.1931 | 0.8949 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 |
+| **ReconByGen (Ours)** — point-cloud-guided consistency constraint (8-image fine-tuning) | 24.3072 | 0.9012 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
 
 MD and CD are reported as raw evaluation values (lower is better).
 
