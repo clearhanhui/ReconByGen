@@ -17,16 +17,16 @@ Each row shows the ground-truth video (left) and our reconstruction (right).
     <th align="center">Reconstruction</th>
   </tr>
   <tr>
-    <td align="center"><video src="assets/1_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/1_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/1_gt.webp" alt="Ground truth 1" width="400"></td>
+    <td align="center"><img src="assets/1_recon.webp" alt="Reconstruction 1" width="400"></td>
   </tr>
   <tr>
-    <td align="center"><video src="assets/2_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/2_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/2_gt.webp" alt="Ground truth 2" width="400"></td>
+    <td align="center"><img src="assets/2_recon.webp" alt="Reconstruction 2" width="400"></td>
   </tr>
   <tr>
-    <td align="center"><video src="assets/3_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/3_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/3_gt.webp" alt="Ground truth 3" width="400"></td>
+    <td align="center"><img src="assets/3_recon.webp" alt="Reconstruction 3" width="400"></td>
   </tr>
 </table>
 
@@ -38,7 +38,7 @@ Texture metrics (PSNR, SSIM, LPIPS, CLIP) and shape metrics (MD, CD). Arrows ind
 |---|---|---|---|---|---|---|
 | TRELLIS.2 (original, 1 image) | 16.0143 | 0.1452 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 |
 | Fine-tuned on 8 images | 23.1931 | 0.1051 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 |
-| Fine-tuned on 8 images + consistency constraint | 24.3072 | 0.0988 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
+| **ReconByGen (Ours)** — consistency-constrained fine-tuning on 8 images | 24.3072 | 0.0988 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
 
 MD and CD are reported as raw evaluation values (lower is better).
 

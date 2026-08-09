@@ -18,16 +18,16 @@
     <th align="center">重建结果</th>
   </tr>
   <tr>
-    <td align="center"><video src="assets/1_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/1_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/1_gt.webp" alt="GT 1" width="400"></td>
+    <td align="center"><img src="assets/1_recon.webp" alt="重建 1" width="400"></td>
   </tr>
   <tr>
-    <td align="center"><video src="assets/2_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/2_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/2_gt.webp" alt="GT 2" width="400"></td>
+    <td align="center"><img src="assets/2_recon.webp" alt="重建 2" width="400"></td>
   </tr>
   <tr>
-    <td align="center"><video src="assets/3_gt.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
-    <td align="center"><video src="assets/3_recon.mp4" style="width:100%; max-width:440px" controls muted playsinline></video></td>
+    <td align="center"><img src="assets/3_gt.webp" alt="GT 3" width="400"></td>
+    <td align="center"><img src="assets/3_recon.webp" alt="重建 3" width="400"></td>
   </tr>
 </table>
 
@@ -39,7 +39,7 @@
 |---|---|---|---|---|---|---|
 | TRELLIS.2 原始模型（仅 1 张图） | 16.0143 | 0.1452 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 |
 | 8 张图直接微调 | 23.1931 | 0.1051 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 |
-| 8 张图 + 一致性约束微调 | 24.3072 | 0.0988 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
+| **ReconByGen（本文方法）**——8 张图 + 一致性约束微调 | 24.3072 | 0.0988 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
 
 MD 与 CD 为评估日志中的原始数值（越低越好）。
 
