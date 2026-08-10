@@ -3,31 +3,23 @@
 High-consistency, high-fidelity 3D mesh reconstruction by generation from sparse views.
 
 ## Approach
+Reconstruction‑based methods (e.g., Poisson from SfM+MVS, Gaussian‑splatting) require many input images and accurate SfM poses, which are hard to obtain in practice. They are also sensitive to point cloud quality and completeness, and prone to geometric and rendering artifacts. Generative methods (e.g., Hunyuan3D, TRELLIS) generalize well and produce fewer artifacts, but even with multiple views they often fail to deliver textures that are consistent across viewpoints.
 
-Gaussian-splatting (GS)-based reconstruction needs many images and accurate camera poses, which are hard to acquire, and suffers from poor generalization and visible artifacts. Point-cloud-to-mesh pipelines (e.g., SfM + MVS + Poisson reconstruction) also rely on accurately reconstructed point clouds and are prone to artifacts. Recent image-based 3D flow-matching generative models (e.g., Hunyuan3D, TRELLIS) generalize better, yet even with multiple views they often fail to produce highly consistent textures. Our goal is high-consistency 3D reconstruction from only a few images: the sparse point cloud handles consistency, while TRELLIS.2 handles generalization. The method is validated on shoe data from the Dewu e-commerce platform.
-
-We combine reconstruction with generation: VGGT first reconstructs a dense point cloud from the input views; TRELLIS.2 then generates an untextured white mesh; the white mesh is aligned with the point cloud and colorized; finally, a texture-flow model completes and refines the colorization.
+ReconByGen targets high‑consistency 3D reconstruction from sparse views (e.g., 8 images). It combines reconstruction and generation: VGGT first reconstructs a dense point cloud from the sparse inputs to provide geometric constraints; TRELLIS.2 then generates an untextured mesh, which is aligned with the point cloud and colorized; finally, a texture‑flow model refines the colorization to ensure cross‑view consistency. The method is validated on shoe data from Dewu e‑commerce platform.
 
 ## Video Results
 
-Each row shows the ground-truth video (left) and our reconstruction (right).
+Each row shows, from left to right: TRELLIS.2 trained on multi-images, our method's results, and the ground truth.
 
 <table>
   <tr>
-    <th align="center">Ground Truth</th>
-    <th align="center">Reconstruction</th>
+    <td align="center"><img src="assets/1_crop.webp" alt="Sample 1: TRELLIS.2 multi-view training, our results, ground truth" width="800"></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/1_gt.webp" alt="Ground truth 1" width="400"></td>
-    <td align="center"><img src="assets/1_recon.webp" alt="Reconstruction 1" width="400"></td>
+    <td align="center"><img src="assets/2_crop.webp" alt="Sample 2: TRELLIS.2 multi-view training, our results, ground truth" width="800"></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/2_gt.webp" alt="Ground truth 2" width="400"></td>
-    <td align="center"><img src="assets/2_recon.webp" alt="Reconstruction 2" width="400"></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/3_gt.webp" alt="Ground truth 3" width="400"></td>
-    <td align="center"><img src="assets/3_recon.webp" alt="Reconstruction 3" width="400"></td>
+    <td align="center"><img src="assets/3_crop.webp" alt="Sample 3: TRELLIS.2 multi-view training, our results, ground truth" width="800"></td>
   </tr>
 </table>
 

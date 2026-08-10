@@ -4,30 +4,23 @@
 
 ## 技术路线
 
-基于高斯泼溅（GS）的重建需要大量图像和精确位姿，数据难以获取、泛化性差且易产生伪影；SfM+MVS+泊松重建等点云转网格路线同样依赖精确点云，泊松重建也易有伪影、难泛化。基于图像的 3D flow matching 生成方法（如 Hunyuan3D、TRELLIS）虽泛化更强，但即便给定多张图，仍难以生成高一致纹理。我们的目标是用少量图像实现高一致的 3D 重建——用稀疏点云解决一致性问题，用 TRELLIS.2 解决泛化性问题。该方法已在得物电商平台的鞋类数据上得到验证。
+重建类方法（如基于 SfM+MVS 的泊松重建、高斯泼溅）需要大量输入图像和精确的 SfM 位姿，实际中难以获取；同时它们对点云质量和完整性敏感，容易产生几何和渲染伪影。生成类方法（如 Hunyuan3D、TRELLIS）泛化能力强、伪影少，但即便输入多视角图像，也往往无法生成跨视角一致的纹理。
 
-技术方案上，我们将重建与生成相结合：先用 VGGT 从输入视图重建稠密点云；再由 TRELLIS.2 生成白模；然后将白模与点云对齐并上色；最后由 texture flow 模型补全并细化上色。
+ReconByGen 的目标是在稀疏视图（例如 8 张图像）下实现高一致性三维重建。它结合重建与生成：先用 VGGT 从稀疏输入重建密集点云，提供几何约束；再用 TRELLIS.2 生成无纹理网格，将其与点云对齐并着色；最后用纹理流模型细化着色，保证跨视角一致性。方法在得物电商平台的鞋类数据上进行了验证。
 
 ## 视频结果
 
-每行左侧为真实数据（GT），右侧为重建结果。
+每行从左到右依次为：TRELLIS.2 多图结果、本项目的结果、真实数据（GT）。
 
 <table>
   <tr>
-    <th align="center">真实数据（GT）</th>
-    <th align="center">重建结果</th>
+    <td align="center"><img src="assets/1_crop.webp" alt="样本 1：TRELLIS.2 多图结果、本项目结果、真值" width="800"></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/1_gt.webp" alt="GT 1" width="400"></td>
-    <td align="center"><img src="assets/1_recon.webp" alt="重建 1" width="400"></td>
+    <td align="center"><img src="assets/2_crop.webp" alt="样本 2：TRELLIS.2 多图结果、本项目结果、真值" width="800"></td>
   </tr>
   <tr>
-    <td align="center"><img src="assets/2_gt.webp" alt="GT 2" width="400"></td>
-    <td align="center"><img src="assets/2_recon.webp" alt="重建 2" width="400"></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="assets/3_gt.webp" alt="GT 3" width="400"></td>
-    <td align="center"><img src="assets/3_recon.webp" alt="重建 3" width="400"></td>
+    <td align="center"><img src="assets/3_crop.webp" alt="样本 3：TRELLIS.2 多图结果、本项目结果、真值" width="800"></td>
   </tr>
 </table>
 
