@@ -7,6 +7,37 @@ Reconstruction‑based methods (e.g., Poisson from SfM+MVS, Gaussian‑splatting
 
 ReconByGen targets high‑consistency 3D reconstruction from sparse views (e.g., 8 images). It combines reconstruction and generation: VGGT first reconstructs a dense point cloud from the sparse inputs to provide geometric constraints; TRELLIS.2 then generates an untextured mesh, which is aligned with the point cloud and colorized; finally, a texture‑flow model refines the colorization to ensure cross‑view consistency. The method is validated on shoe data from Dewu e‑commerce platform.
 
+```mermaid
+flowchart LR
+    IMG["Multi-view Images<br/>(Sparse Views, e.g. 8)"]
+
+    subgraph S1["Stage 1: Reconstruction"]
+        VGGT["VGGT"]
+        POINTS["Point Cloud"]
+    end
+
+    subgraph S2["Stage 2: Shape Generation"]
+        SFLOW["Shape Flow"]
+        WMESH["White Mesh"]
+    end
+
+    subgraph S3["Stage 3: Texture Generation"]
+        COLOR["Colored Mesh"]
+        TFLOW["Texture Flow"]
+    end
+
+    OUT["Final Mesh"]
+
+    IMG --> VGGT
+    VGGT --> POINTS
+    POINTS --> SFLOW
+    SFLOW --> WMESH
+    WMESH --> COLOR
+    POINTS --> COLOR
+    COLOR --> TFLOW
+    TFLOW --> OUT
+```
+
 ## Video Results
 
 Each row shows, from left to right: TRELLIS.2 trained on multi-images, our method's results, and the ground truth.

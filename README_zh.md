@@ -8,6 +8,37 @@
 
 ReconByGen 的目标是在稀疏视图（例如 8 张图像）下实现高一致性三维重建。它结合重建与生成：先用 VGGT 从稀疏输入重建密集点云，提供几何约束；再用 TRELLIS.2 生成无纹理网格，将其与点云对齐并着色；最后用纹理流模型细化着色，保证跨视角一致性。方法在得物电商平台的鞋类数据上进行了验证。
 
+```mermaid
+flowchart LR
+    IMG["Multi-view Images<br/>(Sparse Views, e.g. 8)"]
+
+    subgraph S1["Stage 1: Reconstruction"]
+        VGGT["VGGT"]
+        POINTS["Point Cloud"]
+    end
+
+    subgraph S2["Stage 2: Shape Generation"]
+        SFLOW["Shape Flow"]
+        WMESH["White Mesh"]
+    end
+
+    subgraph S3["Stage 3: Texture Generation"]
+        COLOR["Colored Mesh"]
+        TFLOW["Texture Flow"]
+    end
+
+    OUT["Final Mesh"]
+
+    IMG --> VGGT
+    VGGT --> POINTS
+    POINTS --> SFLOW
+    SFLOW --> WMESH
+    WMESH --> COLOR
+    POINTS --> COLOR
+    COLOR --> TFLOW
+    TFLOW --> OUT
+```
+
 ## 视频结果
 
 每行从左到右依次为：TRELLIS.2 多图结果、本项目的结果、真实数据（GT）。
