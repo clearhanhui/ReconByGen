@@ -56,17 +56,18 @@ Each row shows, from left to right: TRELLIS.2 trained on multi-images, our metho
 
 ## Quantitative Results
 
-Texture metrics (PSNR, SSIM, LPIPS, CLIP) and shape metrics (MD, CD). Arrows indicate the better direction.
+Texture metrics (PSNR, SSIM, LPIPS, CLIP) and shape metrics (MD, CD, F1-score). Arrows indicate the better direction.
 
-| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | CLIP ↑ | MD ↓ | CD ↓ |
-|---|---|---|---|---|---|---|
-| TRELLIS.2 (original, 1 image) | 16.0143 | 0.8548 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 |
-| TRELLIS.2 fine-tuned on 8 images (w/o consistency constraint) | 23.1931 | 0.8949 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 |
-| **ReconByGen (Ours)** — point-cloud-guided consistency constraint (8-image fine-tuning) | 24.3072 | 0.9012 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 |
+| Method | PSNR ↑ | SSIM ↑ | LPIPS ↓ | CLIP ↑ | MD ↓ | CD ↓ | F1-score ↑ | 
+|---|---|---|---|---|---|---|---|
+| TRELLIS.2 (original, 1 image) | 16.0143 | 0.8548 | 0.2118 | 0.8979 | 3.503e-4 | 3.567e-4 | 0.0072 |
+| TRELLIS.2 fine-tuned on 8 images  | 23.1931 | 0.8949 | 0.1501 | 0.9539 | 5.108e-5 | 5.558e-5 | 0.0199 |
+| **ReconByGen (Ours)**  (8-image fine-tuning) | 24.3072 | 0.9012 | 0.1279 | 0.9796 | 4.246e-5 | 4.692e-5 | 0.0241 |
 
-MD and CD are reported as raw evaluation values (lower is better).
+> All values are reported as raw evaluation values.
 
-> **Note:** The algorithm is still under active optimization, so the results above are expected to improve further.
+> The algorithm is still under active optimization, so the results above are expected to improve further.
+
 
 ## Contact
 
