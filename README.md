@@ -5,7 +5,7 @@ High-consistency, high-fidelity 3D mesh reconstruction by generation from sparse
 ## Approach
 Reconstruction‑based methods (e.g., Poisson from SfM+MVS, Gaussian‑splatting) require many input images and accurate SfM poses, which are hard to obtain in practice. They are also sensitive to point cloud quality and completeness, and prone to geometric and rendering artifacts. Generative methods (e.g., Hunyuan3D, TRELLIS) generalize well and produce fewer artifacts, but even with multiple views they often fail to deliver textures that are consistent across viewpoints.
 
-ReconByGen targets high‑consistency 3D reconstruction from sparse views (e.g., 8 images). It combines reconstruction and generation: VGGT first reconstructs a dense point cloud from the sparse inputs to provide geometric constraints; TRELLIS.2 then generates an untextured mesh, which is aligned with the point cloud and colorized; finally, a texture‑flow model refines the colorization to ensure cross‑view consistency. The method is validated on shoe data from Dewu e‑commerce platform.
+ReconByGen targets high‑consistency 3D reconstruction from sparse views (e.g., 8 images). It combines reconstruction and generation: VGGT first reconstructs a dense point cloud from the sparse inputs to provide geometric constraints; TRELLIS.2 then generates an untextured mesh, which is aligned with the point cloud and colorized; finally, a texture‑flow model refines the colorization to ensure cross‑view consistency. The method is validated on internal shoe dataset.
 
 ```mermaid
 flowchart LR
